@@ -95,4 +95,4 @@ MaleCNS connectome reference:
 
 This work:
 
-To be added after the paper is officially published.
+* [Zhang, Z.*; Liu, Y.; Liu, J.; Xi, Y. Bio-Inspired Crystal Machine Learning for Band Gap Prediction in Hybrid Halide Perovskite Monolayers. J. Phys. Chem. Lett. 2026, 17, 13089–13097](https://pubs.acs.org/jpclcd/article-abstract/17/45/13089/5459891/Bio-Inspired-Crystal-Machine-Learning-for-Band-Gap?redirectedFrom=fulltext)

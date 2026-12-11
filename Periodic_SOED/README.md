@@ -24,4 +24,4 @@ The script performs data preparation, reduced-formula-grouped splitting, periodi
 
 ## Citation
 
-To be added after the paper is officially published.
+* [Zhang, Z.*; Xi, Y.; Liu, J.; Liu, Y. Periodic Electron Density Overlap Descriptors for Crystal Band Gap Prediction. J. Chem. Theory Comput. 2026, 22, 11410–11418](https://pubs.acs.org/jctcce/article-abstract/22/21/11410/5459317/Periodic-Electron-Density-Overlap-Descriptors-for?redirectedFrom=fulltext)

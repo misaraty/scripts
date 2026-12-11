@@ -28,4 +28,4 @@ python plot_v4.py
 
 ## Citation
 
-To be added after the paper is officially published.
+* [Zhang, Z.*; Liu, J.; Liu, Y. Single-Probe Operator-Defect Control of ACE Reuse in Plane-Wave Hybrid DFT. J. Phys. Chem. A 2026, 130, 9233–9240](https://pubs.acs.org/jpcafh/article-abstract/130/45/9233/5461343/Single-Probe-Operator-Defect-Control-of-ACE-Reuse?redirectedFrom=fulltext)
