@@ -1,4 +1,4 @@
-## [中文版本]()
+## [中文版本](https://www.misaraty.com/2026-12-11_fashell/)
 
 ## FaShell
 
@@ -26,7 +26,7 @@ The default configuration runs six aspirin ablation controls with seed 42. To co
 | `cutoff`, `channels`, `correlation` | 5 Å, 128 channels, order 3 |
 | `epochs`, `batch_size`, `lr` | 2000, 10, 0.01 |
 | `energy_weight`, `force_weight` | 1, 1000 |
-| `output_dir` | `./MACE_v47` |
+| `output_dir` | `./MACE_v1` |
 
 ## Citation
 

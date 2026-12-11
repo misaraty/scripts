@@ -7,7 +7,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 CONFIG = {
     "data_dir": "./data",
     "cache_dir": "./data/PACE_MACE_cache",
-    "output_dir": "./MACE_v47",
+    "output_dir": "./MACE_v1",
     "mode": "train",  # train or report (regenerate figures and tables).
     "datasets": ["rmd17"],  # rmd17, 3bpa, acac
     "molecules": [  # One rMD17 model per molecule and method.
