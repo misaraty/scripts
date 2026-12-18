@@ -44,6 +44,7 @@
 1. **[FlyCrysNet](./FlyCrysNet)** - A connectome-inspired crystal graph neural network using MaleCNS-derived sparse latent message passing
 1. **[mChemprop](./mChemprop)** - modified Chemprop (mChemprop)
 1. **[FaShell](./FaShell)** - FaShell (**Fa**ctor-specific radial **Shell** weighting) is a MACE implementation that lets each factor in a many-body product learn how much each radial shell contributes to molecular energy and force predictions
+1. **[MFExcite](./MFExcite)** - a multifidelity machine learning model for predicting molecular oscillator strengths and absorption spectra using intensity-dependent blending
 
 ## Computational Software Environment
 
