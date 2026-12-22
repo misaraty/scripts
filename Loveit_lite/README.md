@@ -6,7 +6,7 @@
 
 ## Improvements over LoveIt
 
-- `Fewer files` The file count in the theme directory dropped from 1712 to 28. The streamlined theme combines styles and scripts and omits the example site, unused components, and unused libraries. The full starter contains 39 files, including site configuration, build scripts, and licenses.
+- `Fewer files` The file count in the theme directory dropped from `1712` to `28`. The streamlined theme combines styles and scripts and omits the example site, unused components, and unused libraries. The full starter contains `39` files, including site configuration, build scripts, and licenses.
 - `Faster page loading` The home page loads one stylesheet and one deferred script. Only article pages load the additional styles and scripts they need. Images and embedded videos use native lazy loading.
 - `System fonts` The theme prefers Microsoft YaHei on Windows and system fonts such as PingFang SC on Apple devices. On Linux and Android, it uses available local fonts. No web fonts are downloaded.
 - `Built-in icons` Common Font Awesome icons are embedded as SVGs in the site’s CSS, eliminating separate icon requests and the need for a third-party icon CDN.
@@ -51,7 +51,7 @@ Push the repository to GitHub, import it into Vercel, and set the directory cont
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Hugo |
+| Framework preset | `Hugo` |
 | Hugo version | `0.72.0` |
 | Node.js version | `24.x` |
 | Install command | `npm ci` |
