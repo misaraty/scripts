@@ -2,16 +2,16 @@
 
 ## Loveit_lite
 
-Loveit_lite is a lightweight Hugo template for Chinese-language blogs, based on [LoveIt](https://github.com/dillonzq/LoveIt) 0.2.10. It aims to make personal blogs easier to maintain and faster to load for readers in mainland China. It keeps the original color scheme, light and dark themes, and syntax highlighting. It also supports post archives, categories, tags, tables of contents, code copying and folding, math, and chemical equations.
+`Loveit_lite` is a lightweight `Hugo` template for Chinese-language blogs, based on [LoveIt](https://github.com/dillonzq/LoveIt) 0.2.10. It aims to make personal blogs easier to maintain and faster to load for readers in mainland China. It keeps the original color scheme, light and dark themes, and syntax highlighting. It also supports post archives, categories, tags, tables of contents, code copying and folding, math, and chemical equations.
 
 ## Improvements over LoveIt
 
-- `Fewer files.` The file count in the theme directory dropped from 1712 to 28. The streamlined theme combines styles and scripts and omits the example site, unused components, and unused libraries. The full starter contains 39 files, including site configuration, build scripts, and licenses.
-- `Faster page loading.` The home page loads one stylesheet and one deferred script. Only article pages load the additional styles and scripts they need. Images and embedded videos use native lazy loading.
-- `System fonts.` The theme prefers Microsoft YaHei on Windows and system fonts such as PingFang SC on Apple devices. On Linux and Android, it uses available local fonts. No web fonts are downloaded.
-- `Built-in icons.` Common Font Awesome icons are embedded as SVGs in the site’s CSS, eliminating separate icon requests and the need for a third-party icon CDN.
-- `Full-text search.` [Pagefind](https://pagefind.app/) generates the search index during the site build. The search engine loads only when the search field gains focus. It handles rapid typing in Chinese and English and runs a search when the user confirms a Chinese IME candidate. Results appear as they arrive, ranked by relevance. Failed requests are retried once.
-- `Less work for the browser.` KaTeX converts math and chemical equations to MathML at build time, so readers’ browsers don’t need to download or run KaTeX.
+- `Fewer files` The file count in the theme directory dropped from 1712 to 28. The streamlined theme combines styles and scripts and omits the example site, unused components, and unused libraries. The full starter contains 39 files, including site configuration, build scripts, and licenses.
+- `Faster page loading` The home page loads one stylesheet and one deferred script. Only article pages load the additional styles and scripts they need. Images and embedded videos use native lazy loading.
+- `System fonts` The theme prefers Microsoft YaHei on Windows and system fonts such as PingFang SC on Apple devices. On Linux and Android, it uses available local fonts. No web fonts are downloaded.
+- `Built-in icons` Common Font Awesome icons are embedded as SVGs in the site’s CSS, eliminating separate icon requests and the need for a third-party icon CDN.
+- `Full-text search` [Pagefind](https://pagefind.app/) generates the search index during the site build. The search engine loads only when the search field gains focus. It handles rapid typing in Chinese and English and runs a search when the user confirms a Chinese IME candidate. Results appear as they arrive, ranked by relevance. Failed requests are retried once.
+- `Less work for the browser` KaTeX converts math and chemical equations to MathML at build time, so readers’ browsers don’t need to download or run KaTeX.
 
 ## Getting started
 
@@ -76,4 +76,4 @@ To use your own avatar, place the image at `static/images/avatar.png`. Under `[p
 
 ## Acknowledgments
 
-Thanks to the original author and contributors of [LoveIt](https://github.com/dillonzq/LoveIt). Loveit_lite is based on LoveIt 0.2.10 and retains the [MIT License](LICENSE). Selected icons were adapted from [Font Awesome Free 5.15.4](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-icons.txt](LICENSE-icons.txt) for details.
+Thanks to the original author and contributors of [LoveIt](https://github.com/dillonzq/LoveIt). `Loveit_lite` is based on `LoveIt 0.2.10` and retains the [MIT License](LICENSE). Selected icons were adapted from [Font Awesome Free 5.15.4](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-icons.txt](LICENSE-icons.txt) for details.
