@@ -1,0 +1,4 @@
+name = "Loveit Lite"
+license = "MIT"
+description = "中文单站 Hugo 主题，使用系统字体和 Pagefind。"
+min_version = "0.72.0"

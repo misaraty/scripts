@@ -1,0 +1,13 @@
+{
+  "name": "loveit-lite",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "preview": "npm run build && python -m http.server 1414 --bind 127.0.0.1 --directory public"
+  },
+  "devDependencies": {
+    "katex": "0.19.1",
+    "parse5": "7.3.0",
+    "pagefind": "1.6.0"
+  }
+}

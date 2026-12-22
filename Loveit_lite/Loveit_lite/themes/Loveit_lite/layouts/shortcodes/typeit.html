@@ -1,0 +1,9 @@
+{{- $tag := .Get "tag" | default "div" -}}
+{{- $text := trim .Inner "\n" -}}
+<div class="typeit" data-group="{{ .Get "group" }}">
+  {{- with .Get "code" -}}
+    {{ highlight $text . "linenos=false" }}
+  {{- else -}}
+    {{ printf "<%s class=%q>%s</%s>" $tag (.Get "class" | default "") (.Page.RenderString $text) $tag | safeHTML }}
+  {{- end -}}
+</div>

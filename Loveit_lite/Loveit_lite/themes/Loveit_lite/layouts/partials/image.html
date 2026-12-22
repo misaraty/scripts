@@ -1,0 +1,7 @@
+{{- $src := .Src -}}
+{{- with partial "resource.html" (dict "Path" .Src "Resources" .Resources) }}{{ $src = .RelPermalink }}{{ end -}}
+{{- $large := .SrcLarge | default $src -}}
+{{- $small := .SrcSmall | default $src -}}
+{{- if .Linked }}<a href="{{ $large }}"{{ with .Rel }} rel="{{ . }}"{{ end }}>{{ end -}}
+<img src="{{ $src }}" loading="lazy" decoding="async" alt="{{ .Alt | default .Title | default "" | plainify }}"{{ with .Title }} title="{{ . | plainify }}"{{ end }}{{ with .Height }} height="{{ . }}"{{ end }}{{ with .Width }} width="{{ . }}"{{ end }}{{ if not (hasPrefix $src "data:") }} srcset="{{ replace $small " " "%20" }} 1x, {{ replace $src " " "%20" }} 1.5x, {{ replace $large " " "%20" }} 2x"{{ end }}>
+{{- if .Linked }}</a>{{ end -}}

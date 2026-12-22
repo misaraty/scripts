@@ -1,0 +1,58 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+{{ $p := .Scratch.Get "params" }}
+{{ $post := .Scratch.Get "post" }}
+{{ $toc := $p.toc }}
+{{ if eq $toc true }}{{ $toc = .Site.Params.page.toc }}{{ else if eq $toc false }}{{ $toc = dict "enable" false }}{{ end }}
+{{ $show := and $post (ne $toc.enable false) (in .TableOfContents "<li>") }}
+{{ if and $show (not $toc.keepStatic) }}
+  <aside class="toc" id="toc-auto"><h2 class="toc-title">目录</h2><div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto"></div></aside>
+{{ end }}
+<article class="page single{{ if not $post }} special{{ end }}" data-lines="{{ $p.code.maxShownLines }}" data-copy="{{ $p.code.copy }}">
+  <h1 class="single-title animated {{ if $post }}flipInX{{ else }}pulse faster{{ end }}" data-pagefind-meta="title">{{ .Title }}</h1>
+  {{ with $p.subtitle }}<h2 class="single-subtitle">{{ . }}</h2>{{ end }}
+  {{ if $post }}
+    <div class="post-meta">
+      <div class="post-meta-line">
+        {{ $authorURL := $p.authorlink | default .Site.Author.link }}
+        {{ if and (eq $authorURL "/about/") (not (.Site.GetPage "/about")) (not (.Site.GetPage "/posts/about")) }}{{ $authorURL = .Site.Home.RelPermalink }}{{ end }}
+        <span class="post-author"><a class="author" rel="author" href="{{ $authorURL | relURL }}"><i class="fas fa-user-circle"></i>{{ $p.author | default .Site.Author.name }}</a></span>
+        {{ with .Params.categories }}<span class="post-category">收录于
+          {{ range . }}{{ with $.Site.GetPage "taxonomy" (printf "categories/%s" (urls.Parse (. | urlize)).Path) }}<a href="{{ .RelPermalink }}"><i class="far fa-folder"></i>{{ .Title }}</a> {{ end }}{{ end }}
+        </span>{{ end }}
+      </div>
+      <div class="post-meta-line">
+        {{ with .PublishDate.Format .Site.Params.dateFormat }}<i class="far fa-calendar-alt"></i>&nbsp;<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+        <i class="fas fa-pencil-alt"></i>&nbsp;约 {{ .WordCount }} 字
+        <i class="far fa-clock"></i>&nbsp;预计阅读 {{ .ReadingTime }} 分钟
+      </div>
+    </div>
+    {{ $image := $p.featuredimage }}
+    {{ with .Resources.GetMatch "featured-image*" }}{{ $image = .RelPermalink }}{{ end }}
+    {{ with $image }}<div class="featured-image"><img src="{{ . }}" alt="{{ $.Description }}" fetchpriority="high"></div>{{ end }}
+  {{ end }}
+  {{ if $show }}
+    <div class="details toc" id="toc-static" kept="{{ if $toc.keepStatic }}true{{ end }}">
+      <div class="details-summary toc-title"><span>目录</span><i class="details-icon fas fa-angle-right"></i></div>
+      <div class="details-content toc-content" id="toc-content-static">{{ .TableOfContents }}</div>
+    </div>
+  {{ end }}
+  <div class="content" id="content" data-math="{{ if eq .Params.math false }}off{{ end }}" data-ruby="{{ $p.ruby }}" data-fraction="{{ $p.fraction }}" data-icons="{{ $p.fontawesome }}">{{ .Content }}</div>
+  {{ if $post }}
+    <div class="post-footer" id="post-footer">
+      <div class="post-info">{{ with $p.license }}{{ . | safeHTML }}{{ end }}</div>
+      <div class="post-info-more">
+        <section class="post-tags">{{ with .Params.tags }}<i class="fas fa-tags"></i>
+          {{ range $i, $tag := . }}{{ with $.Site.GetPage "taxonomy" (printf "tags/%s" (urls.Parse ($tag | urlize)).Path) }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+        {{ end }}</section>
+        <section><a href="{{ "posts/" | relURL }}" id="back">返回</a> | <a href="{{ .Site.Home.RelPermalink }}">主页</a></section>
+      </div>
+      <div class="post-nav">
+        {{ $pages := partialCached "pages.html" . }}
+        {{ with $pages.Prev . }}<a href="{{ .RelPermalink }}" class="prev" rel="prev"><i class="fas fa-angle-left"></i>{{ .Title }}</a>{{ end }}
+        {{ with $pages.Next . }}<a href="{{ .RelPermalink }}" class="next" rel="next">{{ .Title }}<i class="fas fa-angle-right"></i></a>{{ end }}
+      </div>
+    </div>
+  {{ end }}
+</article>
+{{ end }}

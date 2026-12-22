@@ -1,0 +1,39 @@
+{{- $site := .Site -}}
+{{- $home := $site.Home.RelPermalink -}}
+{{- $current := .RelPermalink -}}
+{{- range slice "desktop" "mobile" -}}
+  {{- $mobile := eq . "mobile" -}}
+  <header class="{{ . }}" id="header-{{ . }}">
+    <div class="{{ if $mobile }}header-container{{ else }}header-wrapper{{ end }}">
+      {{ if $mobile }}<div class="header-wrapper">{{ end }}
+      <div class="header-title"><a href="{{ $home }}">{{ $site.Title }}</a></div>
+      {{ if $mobile }}
+        <button class="menu-toggle" aria-label="菜单" aria-controls="menu-mobile" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      {{ end }}
+      <nav class="menu" id="menu-{{ . }}">
+        {{ if $mobile }}<div class="search-wrapper">{{ template "lite-search" . }}<button class="search-cancel">取消</button></div>
+        {{ else }}<div class="menu-inner">{{ end }}
+        {{ range $site.Menus.main }}
+          {{ $url := .URL | relURL }}
+          {{ if or (ne .URL "/about/") ($site.GetPage "/about") ($site.GetPage "/posts/about") }}
+          <a class="menu-item{{ if eq $current $url }} active{{ end }}" href="{{ $url }}">{{ .Name }}</a>
+          {{ end }}
+        {{ end }}
+        {{ if not $mobile }}<span class="menu-item delimiter"></span>{{ template "lite-search" . }}{{ end }}
+        <button class="menu-item theme-switch" title="切换主题" aria-label="切换主题"><i class="fas fa-adjust"></i></button>
+        {{ if not $mobile }}</div>{{ end }}
+      </nav>
+    </div>
+  </header>
+  <div class="search-dropdown {{ . }}"><div class="dropdown-menu" id="results-{{ . }}" aria-live="polite"></div></div>
+{{- end -}}
+
+{{ define "lite-search" }}
+<span class="{{ if eq . `desktop` }}menu-item {{ end }}search {{ . }}" id="search-{{ . }}">
+  <input type="text" id="search-input-{{ . }}" aria-label="搜索文章" aria-controls="results-{{ . }}" placeholder="搜索文章标题或内容..." autocomplete="off" enterkeyhint="search">
+  <button class="search-button search-toggle" aria-label="搜索"><i class="fas fa-search"></i></button>
+  <button class="search-button search-clear" aria-label="清空"><i class="fas fa-times-circle"></i></button>
+  <span class="search-button search-loading"><i class="fas fa-spinner fa-spin"></i></span>
+</span>
+{{ end }}

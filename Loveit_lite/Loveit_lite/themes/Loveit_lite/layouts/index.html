@@ -1,0 +1,5 @@
+{{ define "content" }}
+<div class="page home"><div class="home-profile"><div class="home-avatar">
+  <a href="{{ "posts/" | relURL }}" title="全部"><img src="{{ .Site.Params.avatar | relURL }}" width="128" height="128" alt="{{ .Site.Title }}" fetchpriority="high"></a>
+</div></div></div>
+{{ end }}

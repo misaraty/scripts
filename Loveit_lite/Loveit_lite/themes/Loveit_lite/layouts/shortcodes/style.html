@@ -1,0 +1,5 @@
+{{- $id := printf "style-%d" .Ordinal -}}
+{{- $tag := .Get 1 | default "div" -}}
+{{- $css := resources.FromString (printf "style-%s.scss" (md5 (printf "%s-%s" .Page.RelPermalink $id))) (printf "#%s{%s}" $id (.Get 0)) | toCSS (dict "outputStyle" "compressed") -}}
+<style>{{ $css.Content | safeCSS }}</style>
+{{ printf "<%s id=%q>%s</%s>" $tag $id (.Page.RenderString .Inner) $tag | safeHTML }}

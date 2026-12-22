@@ -1,0 +1,16 @@
+{{- $src := cond .IsNamedParams (.Get "src") (.Get 0) -}}
+{{- $alt := cond .IsNamedParams (.Get "alt") (.Get 1) | default "" -}}
+{{- $caption := cond .IsNamedParams (.Get "caption") (.Get 2) | default "" -}}
+{{- $linked := cond .IsNamedParams (ne (.Get "linked") false) (ne $caption "") -}}
+{{- $image := dict "Resources" .Page.Resources "Src" $src "Alt" $alt "Linked" $linked -}}
+{{- if .IsNamedParams -}}
+  {{- $image = merge $image (dict "Title" (.Get "title") "SrcSmall" (.Get "src_s") "SrcLarge" (.Get "src_l") "Width" (.Get "width") "Height" (.Get "height") "Rel" (.Get "rel")) -}}
+{{- end -}}
+{{- if $caption -}}
+  <figure{{ with cond .IsNamedParams (.Get "class") "" }} class="{{ . }}"{{ end }}>
+    {{ partial "image.html" $image }}
+    <figcaption class="image-caption">{{ .Page.RenderString $caption }}</figcaption>
+  </figure>
+{{- else -}}
+  {{ partial "image.html" $image }}
+{{- end -}}

@@ -1,0 +1,84 @@
+baseURL = "https://example.org/"
+title = "我的博客"
+theme = "Loveit_lite"
+defaultContentLanguage = "zh-cn"
+languageCode = "zh-CN"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+enableGitInfo = false
+paginate = 50
+
+[author]
+  name = "作者"
+  link = "/about/"
+
+[params]
+  description = "个人博客"
+  keywords = []
+  avatar = "/mark.svg"
+  favicon = "/mark.svg"
+  images = ["/mark.svg"]
+  since = 2026
+  defaultTheme = "light"
+  dateFormat = "2006-01-02"
+  [params.page]
+    ruby = true
+    fraction = true
+    fontawesome = true
+    [params.page.toc]
+      enable = true
+      keepStatic = false
+      auto = true
+    [params.page.code]
+      copy = true
+      maxShownLines = 1000
+  [params.search]
+    maxResultLength = 10
+    snippetLength = 30
+
+[[menu.main]]
+  name = "全部"
+  url = "/posts/"
+  weight = 1
+[[menu.main]]
+  name = "标签"
+  url = "/tags/"
+  weight = 2
+[[menu.main]]
+  name = "分类"
+  url = "/categories/"
+  weight = 3
+[[menu.main]]
+  name = "关于"
+  url = "/about/"
+  weight = 4
+
+[permalinks]
+  posts = ":filename"
+
+[markup.highlight]
+  codeFences = true
+  guessSyntax = true
+  lineNos = true
+  lineNumbersInTable = true
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 6
+
+[sitemap]
+  changefreq = "daily"
+  filename = "sitemap.xml"
+  priority = 0.5
+
+[outputs]
+  home = ["HTML"]
+  page = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  taxonomyTerm = ["HTML"]

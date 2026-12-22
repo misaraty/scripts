@@ -1,0 +1,64 @@
+{{- $params := .Params | merge .Site.Params.page -}}
+{{- .Scratch.Set "params" $params -}}
+{{- $post := and .IsPage (not .Params.special) (not .Date.IsZero) -}}
+{{- .Scratch.Set "post" $post -}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  {{- $description := .Description | default .Site.Params.description -}}
+  {{- $image := .Params.featuredimage | default (index .Site.Params.images 0) | absURL -}}
+  {{- $title := cond .IsHome .Site.Title .Title -}}
+  <meta name="description" content="{{ $description }}">
+  {{ with .Keywords | default .Site.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+  <meta name="theme-color" content="#ffffff">
+  <meta name="application-name" content="{{ .Site.Title }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ .Site.Params.favicon | relURL }}">
+  {{ with .Site.Params.appleTouchIcon }}<link rel="apple-touch-icon" href="{{ . | relURL }}">{{ end }}
+  {{ with .Site.Params.manifest }}<link rel="manifest" href="{{ . | relURL }}">{{ end }}
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $image }}">
+  {{ $schema := dict "@context" "https://schema.org" "@type" (cond .IsPage "Article" "WebSite") "url" .Permalink "name" $title "headline" $title "description" $description "image" $image "inLanguage" "zh-CN" "author" (dict "@type" "Person" "name" (.Params.author | default .Site.Author.name)) }}
+  {{ if and .IsPage (not .PublishDate.IsZero) }}{{ $schema = merge $schema (dict "datePublished" (.PublishDate.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  {{ $style := resources.Get "css/style.scss" | toCSS (dict "targetPath" "lite/style.css" "outputStyle" "compressed") | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ if .IsPage }}
+    {{ $article := resources.Get "css/article.scss" | toCSS (dict "targetPath" "lite/article.css" "outputStyle" "compressed") | fingerprint }}
+    <link rel="stylesheet" href="{{ $article.RelPermalink }}">
+  {{ end }}
+</head>
+<body header-desktop="fixed" header-mobile="auto" data-search="{{ if (where .Site.RegularPages "Params.hiddenfromsearch" "!=" true) }}{{ "_pagefind/pagefind.js" | relURL }}{{ end }}" data-limit="{{ .Site.Params.search.maxResultLength }}" data-snippet="{{ .Site.Params.search.snippetLength }}">
+  <script>
+    (()=>{let t={{ .Site.Params.defaultTheme }};try{t=localStorage.getItem("theme")||t}catch(e){}
+    if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.body.setAttribute("theme","dark")})();
+  </script>
+  <div id="mask"></div>
+  <div class="wrapper">
+    {{ partial "header.html" . }}
+    <main class="main"{{ if and .IsPage (not $params.hiddenfromsearch) }} data-pagefind-body data-pagefind-meta="date[data-date]" data-date="{{ if not .PublishDate.IsZero }}{{ .PublishDate.Format .Site.Params.dateFormat }}{{ end }}"{{ end }}>
+      <div class="container">{{ block "content" . }}{{ end }}</div>
+    </main>
+    <footer class="footer"><div class="footer-container"><div class="footer-line">
+      <i class="far fa-copyright fa-fw" aria-label="版权"></i><span>{{ with .Site.Params.since }}{{ if lt . now.Year }}{{ . }} - {{ end }}{{ end }}{{ now.Year }}</span>
+    </div></div></footer>
+  </div>
+  <div id="fixed-buttons"><a id="back-to-top" href="#" class="fixed-button" title="回到顶部"><i class="fas fa-arrow-up"></i></a></div>
+  {{ $js := resources.Get "lite/site.js" | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}"></script>
+  {{ if .IsPage }}
+    {{ $postJS := resources.Get "lite/article.js" | fingerprint }}
+    <script defer src="{{ $postJS.RelPermalink }}"></script>
+  {{ end }}
+</body>
+</html>

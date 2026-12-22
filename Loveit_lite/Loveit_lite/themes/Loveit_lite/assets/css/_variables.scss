@@ -1,0 +1,351 @@
+$global-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Microsoft YaHei UI", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", Roboto, system-ui, sans-serif;
+$global-font-size: 16px;
+$global-font-weight: 400;
+$global-line-height: 1.5rem;
+
+$global-background-color: #fff;
+$global-background-color-dark: #292a2d;
+
+$global-font-color: #161209;
+$global-font-color-dark: #a9a9b3;
+
+$global-font-secondary-color: #a9a9b3;
+$global-font-secondary-color-dark: #5d5d5f;
+
+$global-link-color: #161209;
+$global-link-color-dark: #a9a9b3;
+
+$global-link-hover-color: #2d96bd;
+$global-link-hover-color-dark: #fff;
+
+$global-border-color: #f0f0f0;
+$global-border-color-dark: #363636;
+
+$scrollbar-color: #87878d;
+
+$scrollbar-hover-color: #a9a9b3;
+
+$selection-color: rgba(53, 166, 247, 0.25);
+$selection-color-dark: rgba(50, 112, 194, 0.4);
+
+$header-height: 3.5rem;
+
+$header-background-color: #f8f8f8;
+$header-background-color-dark: #252627;
+
+$header-title-font-family: $global-font-family;
+$header-title-font-size: 1.5rem;
+
+$header-hover-color: #161209;
+$header-hover-color-dark: #fff;
+
+$search-background-color: #e9e9e9;
+$search-background-color-dark: #363636;
+
+$toc-title-font-size: 1.2rem;
+$toc-content-font-size: 1rem;
+
+$single-link-color: #2d96bd;
+$single-link-color-dark: #55bde2;
+
+$single-link-hover-color: #ef3982;
+$single-link-hover-color-dark: #bdebfc;
+
+$table-background-color: #fff;
+$table-background-color-dark: #272c34;
+
+$table-thead-color: #ededed;
+$table-thead-color-dark: #20252b;
+
+$blockquote-color: #6bd6fd;
+$blockquote-color-dark: #59c5ec;
+
+$pagination-link-color: #2d96bd;
+$pagination-link-color-dark: #a9a9b3;
+
+$pagination-link-hover-color: #000;
+$pagination-link-hover-color-dark: #fff;
+
+$code-color: #E74C3C;
+$code-color-dark: #E5BF78;
+
+$code-background-color: #f5f5f5;
+$code-background-color-dark: #272C34;
+
+$code-info-color: #9c9c9c;
+$code-info-color-dark: #b1b0b0;
+
+$code-font-size: .875rem;
+
+$code-font-family: Menlo, Consolas, Monaco, "DejaVu Sans Mono", "Liberation Mono", "Droid Sans Mono", monospace;
+
+$code-type-map: (
+
+  language-bash: 'Bash',
+  language-c: 'C',
+  language-cs: 'C#',
+  language-cpp: 'C++',
+  language-clojure: 'Clojure',
+  language-coffeescript: 'CoffeeScript',
+  language-css: 'CSS',
+  language-dart: 'Dart',
+  language-diff: 'Diff',
+  language-erlang: 'Erlang',
+  language-go: 'Go',
+  language-go-html-template: 'Go HTML Template',
+  language-groovy: 'Groovy',
+  language-haskell: 'Haskell',
+  language-html: 'HTML',
+  language-http: 'HTTP',
+  language-xml: 'XML',
+  language-java: 'Java',
+  language-js: 'JavaScript',
+  language-javascript: 'JavaScript',
+  language-json: 'JSON',
+  language-kotlin: 'Kotlin',
+  language-latex: 'LaTeX',
+  language-less: 'Less',
+  language-lisp: 'Lisp',
+  language-lua: 'Lua',
+  language-makefile: 'Makefile',
+  language-markdown: 'Markdown',
+  language-julia: 'Julia',
+  language-mathematica: 'Mathematica',
+  language-matlab: 'Matlab',
+  language-objectivec: 'Objective-C',
+  language-php: 'PHP',
+  language-perl: 'Perl',
+  language-python: 'Python',
+  language-r: 'R',
+  language-ruby: 'Ruby',
+  language-rust: 'Rust',
+  language-scala: 'Scala',
+  language-scss: 'Scss',
+  language-shell: 'Shell',
+  language-sql: 'SQL',
+  language-swift: 'Swift',
+  language-tex: 'TeX',
+  language-toml: 'TOML',
+  language-ts: 'TypeScript',
+  language-typescript: 'TypeScript',
+  language-vue: 'Vue',
+  language-yml: 'YAML',
+  language-yaml: 'YAML',
+);
+
+$code-highlight-color-map: (
+   'p': #a9a9b3,
+   'k': #b501a9,
+   'kc': #b501a9,
+   'kd': #b501a9,
+   'kn': #b501a9,
+   'kp': #b501a9,
+   'kr': #b501a9,
+   'kt': #b501a9,
+   'n': #333333,
+   'na': #2b77fa,
+   'nb': #f74840,
+   'bp': #f74840,
+   'nc': #cb8100,
+   'no': #2b77fa,
+   'nd': #0086c1,
+   'ni': #2b77fa,
+   'ne': #2b77fa,
+   'nf': #2b77fa,
+   'fm': #1ccad6,
+   'nl': #2b77fa,
+   'nn': #2b77fa,
+   'nx': #333333,
+   'py': #2b77fa,
+   'nt': #2b77fa,
+   'nv': #2b77fa,
+   'vc': #2b77fa,
+   'vg': #2b77fa,
+   'vi': #2b77fa,
+   'vm': #2b77fa,
+   'l': #2aa198,
+   'ld': #2aa198,
+   's': #24a443,
+   'sa': #24a443,
+   'sb': #24a443,
+   'sc': #24a443,
+   'dl': #24a443,
+   'sd': #24a443,
+   's2': #24a443,
+   'se': #24a443,
+   'sh': #24a443,
+   'si': #24a443,
+   'sx': #24a443,
+   'sr': #24a443,
+   's1': #24a443,
+   'ss': #24a443,
+   'm': #e2893c,
+   'mb': #e2893c,
+   'mf': #e2893c,
+   'mh': #e2893c,
+   'mi': #e2893c,
+   'il': #e2893c,
+   'mo': #e2893c,
+   'o': #f19b04,
+   'ow': #b501a9,
+   'c': #a0a1a8,
+   'ch': #a0a1a8,
+   'cm': #a0a1a8,
+   'c1': #a0a1a8,
+   'cs': #a0a1a8,
+   'cp': #a0a1a8,
+   'cpf': #a0a1a8,
+   'g': #e72d40,
+   'gd': #e72d40,
+   'ge': #e72d40,
+   'gr': #e72d40,
+   'gh': #e72d40,
+   'gi': #e72d40,
+   'go': #e72d40,
+   'gp': #e72d40,
+   'gs': #e72d40,
+   'gu': #e72d40,
+   'gt': #e72d40,
+   'w': #bbbbbb,
+);
+$code-highlight-color-map-dark: (
+   'p': #a9a9b3,
+   'k': #d371e3,
+   'kc': #d371e3,
+   'kd': #d371e3,
+   'kn': #d371e3,
+   'kp': #d371e3,
+   'kr': #d371e3,
+   'kt': #d371e3,
+   'n': #a9b2c0,
+   'na': #41b0f5,
+   'nb': #19b9c4,
+   'bp': #ecbf6f,
+   'nc': #ecbf6f,
+   'no': #41b0f5,
+   'nd': #ecbf6f,
+   'ni': #41b0f5,
+   'ne': #41b0f5,
+   'nf': #41b0f5,
+   'fm': #19b9c4,
+   'nl': #41b0f5,
+   'nn': #41b0f5,
+   'nx': #a9a9b3,
+   'py': #41b0f5,
+   'nt': #41b0f5,
+   'nv': #41b0f5,
+   'vc': #41b0f5,
+   'vg': #41b0f5,
+   'vi': #41b0f5,
+   'vm': #41b0f5,
+   'l': #2aa198,
+   'ld': #2aa198,
+   's': #8cc570,
+   'sa': #8cc570,
+   'sb': #8cc570,
+   'sc': #8cc570,
+   'dl': #8cc570,
+   'sd': #8cc570,
+   's2': #8cc570,
+   'se': #8cc570,
+   'sh': #8cc570,
+   'si': #8cc570,
+   'sx': #8cc570,
+   'sr': #8cc570,
+   's1': #8cc570,
+   'ss': #8cc570,
+   'm': #db985c,
+   'mb': #db985c,
+   'mf': #db985c,
+   'mh': #db985c,
+   'mi': #db985c,
+   'il': #db985c,
+   'mo': #db985c,
+   'o': #ecbf6f,
+   'ow': #d371e3,
+   'c': #7e848f,
+   'ch': #7e848f,
+   'cm': #7e848f,
+   'c1': #7e848f,
+   'cs': #7e848f,
+   'cp': #7e848f,
+   'cpf': #7e848f,
+   'g': #f16372,
+   'gd': #f16372,
+   'ge': #f16372,
+   'gr': #f16372,
+   'gh': #f16372,
+   'gi': #f16372,
+   'go': #f16372,
+   'gp': #f16372,
+   'gs': #f16372,
+   'gu': #f16372,
+   'gt': #f16372,
+   'w': #bbbbbb,
+);
+
+$admonition-color-map: (
+  'note': #448aff,
+  'abstract': #00b0ff,
+  'info': #00b8d4,
+  'tip': #00bfa5,
+  'success': #00c853,
+  'question': #64dd17,
+  'warning': #ff9100,
+  'failure': #ff5252,
+  'danger': #ff1744,
+  'bug': #f50057,
+  'example': #651fff,
+  'quote': #9e9e9e,
+);
+
+$admonition-background-color-map: (
+  'note': rgba(68, 138, 255, 0.1),
+  'abstract': rgba(0, 176, 255, 0.1),
+  'info': rgba(0, 184, 212, 0.1),
+  'tip': rgba(0, 191, 165, 0.1),
+  'success': rgba(0, 200, 83, 0.1),
+  'question': rgba(100, 221, 23, 0.1),
+  'warning': rgba(255, 145, 0, 0.1),
+  'failure': rgba(255, 82, 82, 0.1),
+  'danger': rgba(255, 23, 68, 0.1),
+  'bug': rgba(245, 0, 87, 0.1),
+  'example': rgba(101, 31, 255, 0.1),
+  'quote': rgba(159, 159, 159, 0.1),
+);
+
+$MAX_LENGTH: 12000px;
+@mixin link($light, $dark) {
+  a, a::before, a::after {
+    text-decoration: none;
+
+    color: if($light, $global-link-color, $single-link-color);
+
+    [theme=dark] & {
+      color: if($dark, $global-link-color-dark, $single-link-color-dark);
+    }
+  }
+
+  a:active,
+  a:hover {
+    color: if($light, $global-link-hover-color, $single-link-hover-color);
+
+    [theme=dark] & {
+      color: if($dark, $global-link-hover-color-dark, $single-link-hover-color-dark);
+    }
+  }
+}
+@mixin blur {
+  .blur & {
+    filter: blur(1.5px);
+  }
+}
+@mixin details-transition-open {
+  transition: max-height 0.8s cubic-bezier(0, 1, 0, 1) -0.1s;
+}
+
+@mixin details-transition-close {
+  transition: max-height 0.8s cubic-bezier(0.5, 0, 1, 0) 0s;
+}
+
+@mixin placeholder($color) { input::placeholder { color: $color; } }

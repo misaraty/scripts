@@ -1,0 +1,2 @@
+{{- $type := .Get 1 | default "new" | lower -}}
+<a class="version {{ $type }}" href="{{ .Site.Home.RelPermalink }}" target="_blank" rel="noopener noreferrer" title="{{ .Site.Title }} 更新 | {{ .Get 0 }}"><span>更新</span><span>{{ .Get 0 }}</span></a>

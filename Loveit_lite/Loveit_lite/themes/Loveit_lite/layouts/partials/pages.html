@@ -1,0 +1,7 @@
+{{- $pages := first 0 .Site.RegularPages -}}
+{{- range .Site.RegularPages -}}
+  {{- if and (not .Params.special) (not .Date.IsZero) -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages.ByDate.Reverse -}}

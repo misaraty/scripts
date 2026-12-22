@@ -1,0 +1,24 @@
+{{ define "title" }}所有{{ if eq .Data.Plural "categories" }}分类{{ else }}标签{{ end }} - {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+<div class="page archive">
+  {{ if eq .Data.Plural "categories" }}
+    <h2 class="single-title animated pulse faster">所有分类</h2>
+    <div class="categories-card">
+      {{ range .Data.Terms.ByCount }}
+        <div class="card-item"><div class="card-item-wrapper">
+          <h3 class="card-item-title"><a href="{{ .Page.RelPermalink }}"><i class="far fa-folder"></i> {{ .Page.Title }}</a></h3>
+          {{ range first 5 .Pages }}
+            <article class="archive-item"><a href="{{ .RelPermalink }}" class="archive-item-link">{{ .Title }}</a></article>
+          {{ end }}
+          {{ if gt .Count 5 }}<span class="more-post"><a href="{{ .Page.RelPermalink }}" class="more-single-link">更多 &gt;&gt;</a></span>{{ end }}
+        </div></div>
+      {{ end }}
+    </div>
+  {{ else }}
+    <h2 class="single-title animated pulse faster">所有标签</h2>
+    <div class="tag-cloud-tags">
+      {{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <sup>{{ .Count }}</sup></a> {{ end }}
+    </div>
+  {{ end }}
+</div>
+{{ end }}
