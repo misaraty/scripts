@@ -2,7 +2,7 @@
 
 ## Loveit_lite
 
-`Loveit_lite` is a lightweight `Hugo` template for Chinese-language blogs, based on `[LoveIt](https://github.com/dillonzq/LoveIt) 0.2.10`. It aims to make personal blogs easier to maintain and faster to load for readers in mainland China. It keeps the original color scheme, light and dark themes, and syntax highlighting. It also supports post archives, categories, tags, tables of contents, code copying and folding, math, and chemical equations.
+`Loveit_lite` is a lightweight `Hugo` template for Chinese-language blogs, based on [LoveIt](https://github.com/dillonzq/LoveIt) 0.2.10. It aims to make personal blogs easier to maintain and faster to load for readers in mainland China. It keeps the original color scheme, light and dark themes, and syntax highlighting. It also supports post archives, categories, tags, tables of contents, code copying and folding, math, and chemical equations.
 
 ## Improvements over LoveIt
 
