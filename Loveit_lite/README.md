@@ -4,7 +4,7 @@
 
 Loveit_lite is a lightweight Hugo template for Chinese-language blogs, based on [LoveIt](https://github.com/dillonzq/LoveIt) 0.2.10. It aims to make personal blogs easier to maintain and faster to load for readers in mainland China. It keeps the original color scheme, light and dark themes, and syntax highlighting. It also supports post archives, categories, tags, tables of contents, code copying and folding, math, and chemical equations.
 
-### Improvements over LoveIt
+## Improvements over LoveIt
 
 - **Fewer files.** The file count in the theme directory dropped from 1712 to 28. The streamlined theme combines styles and scripts and omits the example site, unused components, and unused libraries. The full starter contains 39 files, including site configuration, build scripts, and licenses.
 - **Faster page loading.** The home page loads one stylesheet and one deferred script. Only article pages load the additional styles and scripts they need. Images and embedded videos use native lazy loading.
@@ -13,9 +13,9 @@ Loveit_lite is a lightweight Hugo template for Chinese-language blogs, based on 
 - **Full-text search.** [Pagefind](https://pagefind.app/) generates the search index during the site build. The search engine loads only when the search field gains focus. It handles rapid typing in Chinese and English and runs a search when the user confirms a Chinese IME candidate. Results appear as they arrive, ranked by relevance. Failed requests are retried once.
 - **Less work for the browser.** KaTeX converts math and chemical equations to MathML at build time, so readers’ browsers don’t need to download or run KaTeX.
 
-### Getting started
+## Getting started
 
-#### Create a post
+### Create a post
 
 Download or clone the full repository and install **Hugo Extended 0.72.0**. Git doesn’t track empty directories, so create `content/` in the project root if it’s missing. Then run the following command from the project root.
 
@@ -37,7 +37,7 @@ tags: ["Hugo", "Markdown"]
 This is my first post.
 ```
 
-#### Preview locally
+### Preview locally
 
 ```sh
 hugo server
@@ -45,7 +45,7 @@ hugo server
 
 Open [http://localhost:1313/](http://localhost:1313/) and click the avatar to browse your posts. The preview refreshes automatically when you save changes. Site search, equation rendering, and inline icons require a full build.
 
-#### Deploy to Vercel
+### Deploy to Vercel
 
 Push the repository to GitHub, import it into Vercel, and set the directory containing [vercel.json](vercel.json) as the project root. Verify the settings below and click **Deploy**.
 
@@ -58,7 +58,7 @@ Push the repository to GitHub, import it into Vercel, and set the directory cont
 | Build command | `npm run build` |
 | Output directory | `public` |
 
-### Configuration
+## Configuration
 
 Edit [config.toml](config.toml) in the project root.
 
@@ -74,6 +74,6 @@ Edit [config.toml](config.toml) in the project root.
 
 To use your own avatar, place the image at `static/images/avatar.png`. Under `[params]`, set `avatar = "/images/avatar.png"`.
 
-### Acknowledgments
+## Acknowledgments
 
 Thanks to the original author and contributors of [LoveIt](https://github.com/dillonzq/LoveIt). Loveit_lite is based on LoveIt 0.2.10 and retains the [MIT License](LICENSE). Selected icons were adapted from [Font Awesome Free 5.15.4](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-icons.txt](LICENSE-icons.txt) for details.
