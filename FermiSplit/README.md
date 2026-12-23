@@ -31,6 +31,4 @@ Each run creates a timestamped folder under `./result_v1/`. See `Performance.dat
 
 ## Citation
 
-This work
-
 To be added after publication.
