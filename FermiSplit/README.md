@@ -31,16 +31,6 @@ Each run creates a timestamped folder under `./result_v1/`. See `Performance.dat
 
 ## Citation
 
-DFTK reference
-
-* [DFTK: A Julian approach for simulating electrons in solids](https://doi.org/10.21105/jcon.00069)
-
 This work
 
 To be added after publication.
-
-## 中文说明
-
-FermiSplit 通过密度矩阵响应筛选轨道校正方向，并对近简并能带成组精修，以加速平面波自洽场计算。
-
-在已安装 Julia 和 `taskset` 的 Linux 系统中运行 `julia FermiSplit_v1.jl`。脚本内置 15 种晶体结构，自动安装依赖并获取赝势，完成 120 个算例的单核对比测试。结果保存在 `./result_v18/` 下按时间命名的子目录中。
