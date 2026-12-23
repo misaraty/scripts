@@ -2,7 +2,7 @@
 
 ## FermiSplit
 
-`FermiSplit` accelerates plane-wave self-consistent field (SCF) calculations in the Density-Functional Toolkit (`DFTK`). It uses **density matrix response screening** to select orbital corrections and **band cluster refinement** to refine nearly degenerate bands together.
+`FermiSplit` accelerates plane-wave self-consistent field (SCF) calculations in the Density-Functional Toolkit (`DFTK`). It uses `density matrix response screening` to select orbital corrections and `band cluster refinement` to refine nearly degenerate bands together.
 
 ## Data
 
