@@ -46,7 +46,7 @@
 1. **[FaShell](./FaShell)** - FaShell (**Fa**ctor-specific radial **Shell** weighting) is a MACE implementation that lets each factor in a many-body product learn how much each radial shell contributes to molecular energy and force predictions
 1. **[MFExcite](./MFExcite)** - A multifidelity machine learning model for predicting molecular oscillator strengths and absorption spectra using intensity-dependent blending
 1. **[Loveit_lite](./Loveit_lite)** - A lightweight, fast, and simplified Hugo theme based on LoveIt
-1. **[FermiSplit](./FermiSplit)** - A multifidelity machine learning model for predicting molecular oscillator strengths and absorption spectra using intensity-dependent blending
+1. **[FermiSplit](./FermiSplit)** - accelerating plane-wave SCF calculations through selective orbital refinement
 
 ## Computational Software Environment
 
