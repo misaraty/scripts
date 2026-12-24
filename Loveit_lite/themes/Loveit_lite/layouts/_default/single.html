@@ -37,7 +37,32 @@
       <div class="details-content toc-content" id="toc-content-static">{{ .TableOfContents }}</div>
     </div>
   {{ end }}
-  <div class="content" id="content" data-math="{{ if eq .Params.math false }}off{{ end }}" data-ruby="{{ $p.ruby }}" data-fraction="{{ $p.fraction }}" data-icons="{{ $p.fontawesome }}">{{ .Content }}</div>
+  <div class="content" id="content" data-math="{{ if eq .Params.math false }}off{{ end }}" data-ruby="{{ $p.ruby }}" data-fraction="{{ $p.fraction }}" data-icons="{{ $p.fontawesome }}">
+    {{- if or (eq (printf "%v" $p.fontawesome) "false") (not (in .Content ":(")) -}}
+      {{- .Content -}}
+    {{- else -}}
+      {{- $attrs := `(?:[^"'>]|"[^"]*"|'[^']*')*` -}}
+      {{- $parts := `(?is)<!--.*?-->` -}}
+      {{- range slice "pre" "code" "kbd" "samp" "script" "style" "textarea" "math" "svg" "noscript" -}}
+        {{- $parts = printf `%s|<%s(?:\s%s)?>.*?</%s\s*>` $parts . $attrs . -}}
+      {{- end -}}
+      {{- $parts = printf `%s|</?[a-z]%s>|[^<]+|.` $parts $attrs -}}
+      {{- $tokens := `(?s)(?:\$\$|\\\[|\\\(|\$).*?(?:\$\$|\\\]|\\\)|\$)|:\([\w -]+\):|[^$\\:]+|.` -}}
+      {{- range findRE $parts .Content -}}
+        {{- if or (hasPrefix . "<") (not (in . ":(")) -}}
+          {{- . | safeHTML -}}
+        {{- else -}}
+          {{- range findRE $tokens . -}}
+            {{- if hasPrefix . ":(" -}}
+              <i class="{{ substr . 2 -2 }}" aria-hidden="true"></i>
+            {{- else -}}
+              {{- . | safeHTML -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
   {{ if $post }}
     <div class="post-footer" id="post-footer">
       <div class="post-info">{{ with $p.license }}{{ . | safeHTML }}{{ end }}</div>

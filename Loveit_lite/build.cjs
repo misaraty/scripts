@@ -8,12 +8,12 @@ require('katex/contrib/mhchem')
 const skip = new Set(['script','style','textarea','pre','code','kbd','samp','math','svg','noscript'])
 const delimiters = { '$$': '$$', '$': '$', '\\(': '\\)', '\\[': '\\]' }
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-const token = /(\$\$|\\\[|\\\(|\$)([\s\S]*?)(\$\$|\\\]|\\\)|\$)|:\(([\w -]+)\):|\[([^\[\]\n]+)\]\/\[([^\[\]\n]+)\]|\[([^\[\]\n]+)\]\^\(([^()\n]+)\)|\{\?(.)\}/g
+const token = /(\$\$|\\\[|\\\(|\$)([\s\S]*?)(\$\$|\\\]|\\\)|\$)|\[([^\[\]\n]+)\]\/\[([^\[\]\n]+)\]|\[([^\[\]\n]+)\]\^\(([^()\n]+)\)|\{\?(.)\}/g
 
 function render(text, options) {
   let html = '', offset = 0
   for (const match of text.matchAll(token)) {
-    const [raw, left, body, right, icon, top, bottom, base, ruby, literal] = match
+    const [raw, left, body, right, top, bottom, base, ruby, literal] = match
     let value
     if (left && options['data-math'] !== 'off' && delimiters[left] === right && body.trim()) {
       try {
@@ -22,8 +22,6 @@ function render(text, options) {
           trust: false, strict: false, maxSize: 50, maxExpand: 1000
         })
       } catch { continue }
-    } else if (icon && options['data-icons'] !== 'false') {
-      value = `<i class="${icon}" aria-hidden="true"></i>`
     } else if (top && options['data-fraction'] !== 'false') {
       value = `<sup>${escape(top)}</sup>/<sub>${escape(bottom)}</sub>`
     } else if (base && options['data-ruby'] !== 'false') {
