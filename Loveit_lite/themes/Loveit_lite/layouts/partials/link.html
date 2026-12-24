@@ -3,4 +3,4 @@
     {{- with .Content -}}
         {{- . | safeHTML -}}
     {{- end -}}
-</a>
+</a>{{- /* Trim trailing whitespace */ -}}
