@@ -934,3 +934,24 @@ code, pre, .highlight table, .highlight tr, .highlight td {
     display: block;
   }
 }
+
+.single .content > p:not([align]),
+.single .content blockquote,
+.single .content > ol li,
+.single .content > ul li,
+.single .content .admonition-content {
+  text-align: justify;
+}
+
+.single .content blockquote table,
+.single .content blockquote > pre,
+.single .content .admonition-content table,
+.single .content .admonition-content > pre {
+  text-align: start;
+}
+
+.single .content li table,
+.single .content li > pre,
+.single .content li .admonition-title {
+  text-align: left;
+}
